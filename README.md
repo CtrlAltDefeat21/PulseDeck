@@ -1,8 +1,12 @@
 # PulseDeck
 
+**[Open PulseDeck — Live API Monitor](https://pulsedeck-sage.vercel.app/)**
+
+Paste a public HTTPS endpoint and click **Check API**, or select **GitHub** to try an example. No sign-in or installation required.
+
 Check a public HTTPS API and track status, latency and recent failures in your browser.
 
-[Deploy on Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCtrlAltDefeat21%2FPulseDeck)
+[Deploy your own copy on Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCtrlAltDefeat21%2FPulseDeck)
 
 ## Public website
 
