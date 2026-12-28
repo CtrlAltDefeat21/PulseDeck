@@ -1,0 +1,73 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#16243b;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:white;border-bottom:1px solid #dfe5ef}
+nav,main{width:min(1100px,92%);margin:auto}
+nav,.row,strong,form#quick,#examples,article,.strip{display:flex;align-items:center;gap:12px}
+nav,.row,article{justify-content:space-between}
+nav{height:72px}
+strong{font-size:22px;letter-spacing:-.8px}
+#live,.badge{font-size:13px;color:#087358;background:#def8ee;padding:5px 12px;border-radius:30px;font-weight:600}
+#live:before,.badge:before{content:"●";margin-right:6px;font-size:11px}
+main{padding:36px 0}
+h1,h2,p{margin:0}
+h1{font-size:32px;letter-spacing:-1.2px}
+h2{font-size:21px;letter-spacing:-.5px}
+p,footer,small{color:#60718a}
+button,input,select{font:inherit;border-radius:9px;border:1px solid #dae1eb;color:inherit;background:white;padding:10px 15px;min-width:0}
+button,select{cursor:pointer;font-weight:600;font-size:14px}
+button:hover,select:hover{filter:brightness(.94)}
+.primary{background:#184fc9;color:white;border:0;padding:13px 19px}
+section,#stats>div,dialog{background:white;border-radius:16px;border:1px solid #dfe6ef;box-shadow:0 3px 5px #18264a04}
+.hero{background:linear-gradient(112deg,#11203a,#163657);padding:26px 30px;margin:25px 0 18px;color:white;position:relative;overflow:hidden;border:none}
+.wave{position:absolute;width:390px;right:0;top:-12px;opacity:.65}
+#quick{position:relative;margin:17px 0}
+#quick label{display:flex;align-items:center;flex:1;min-width:0;background:white;border-radius:10px;padding:6px 6px 6px 19px;color:#05735c;font:bold 14px monospace}
+#url{width:100%;border:none;border-left:1px solid #dfe5ef;border-radius:0;margin-left:16px;color:#18324c;font:15px/1.5 Consolas,monospace}
+#quick button,#result button{background:#56edbc;border:none;padding:17px 26px;color:#10273b;font-size:15px}
+#examples{font-size:13px;color:#bccce3;flex-wrap:wrap;gap:8px}
+#examples button{background:#ffffff0c;color:#e5efff;border-color:#ffffff36;padding:4px 11px;font-size:12px;font-weight:500;border-radius:20px}
+#result:not(:empty){margin-top:18px;border-top:1px solid #ffffff26;padding-top:14px;overflow-wrap:anywhere}
+#result button{padding:7px 12px;margin:6px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+#stats>div{padding:18px 22px;color:#53627a;font-size:14px;font-weight:500}
+#stats b{display:block;font-size:28px;color:#16243b;margin-top:4px}
+#stats>div:nth-child(2) b{color:#008362}
+#stats>div:nth-child(3) b{color:#cc4a37}
+#list{margin:14px 0;overflow:hidden}
+.empty{text-align:center;padding:35px 15px}
+.empty b{font-size:18px;display:block;margin-bottom:5px}
+.empty button{margin-top:16px;color:#184fc9}
+article{padding:22px;flex-wrap:wrap;border-bottom:1px solid #e7edf3}
+article:last-child{border:none}
+article>div:first-child{width:32%;overflow-wrap:anywhere}
+article b{font-size:17px;display:block}
+small{display:block;font-size:13px}
+.badge{display:inline-block}
+.bad,#live.bad,#error{color:#b52b30;background:#fff0ef}
+.muted{background:#edf0f6;color:#526178}
+.strip{gap:3px;margin:6px 0}
+.strip i{width:6px;height:24px;border-radius:2px;background:#e4eaf2}
+.strip .good{background:#20ba91}
+.strip .fail{background:#ec6658}
+.actions button{padding:7px;margin:2px;font-size:13px}
+footer{text-align:center;font-size:13px}
+dialog{width:min(500px,94%);padding:26px;color:inherit}
+dialog::backdrop{background:#0a183b75}
+dialog label{display:block;font-weight:600;margin:18px 0 6px}
+dialog input,dialog select,dialog .primary{width:100%;margin-top:7px;font-weight:400}
+dialog p{font-size:13px;overflow-wrap:anywhere}
+.close{border:none;font-size:23px;padding:0 6px}
+#log div{border-top:1px solid #dde3ee;margin-top:12px;padding-top:10px}
+@media(max-width:760px){
+#stats{grid-template-columns:1fr 1fr;gap:9px}
+#stats>div{padding:12px}
+#quick{flex-direction:column;align-items:stretch}
+.hero{padding:20px}
+.wave{width:160px;top:4px}
+article>div:first-child{width:100%}
+h1{font-size:24px}
+.primary{padding:11px;flex-shrink:0}
+main{padding-top:20px}
+nav{height:60px}
+#live{font-size:11px}
+}

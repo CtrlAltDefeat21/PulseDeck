@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseDeck · API monitor</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><nav><strong><svg width="33" height="33" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#56edbc"/><path d="M4 19h7l4-11 6 20 4-12 2 3h5" fill="none" stroke="#112238" stroke-width="2.7" stroke-linejoin="round"/></svg>PulseDeck</strong><span id="live">Connecting…</span></nav></header>
+<main>
+<div class="row"><div><h1>API overview</h1><p>Check an endpoint or track its health over time.</p></div><button class="primary" id="add">＋ Add monitor</button></div>
+<section class="hero">
+<svg class="wave" viewBox="0 0 400 140" aria-hidden="true"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H20" fill="none" stroke="#82e6e4" opacity=".19"/></pattern></defs><rect width="400" height="140" fill="url(#grid)"/><path d="M0 63H93l10-12 12 26 14-54 18 84 14-44h56l8-12 11 23 15-59 19 93 14-45h116" stroke="#4ce5b8" stroke-width="2" fill="none"/></svg>
+<h2>Quick check</h2>
+<form id="quick"><label>GET<input type="url" id="url" aria-label="Public HTTPS endpoint" placeholder="https://api.example.com/health" required></label><button>Check API →</button></form>
+<div id="examples">Try an example <button data-url="https://api.github.com/">GitHub</button><button data-url="https://jsonplaceholder.typicode.com/posts/1">JSONPlaceholder</button><button data-url="https://pokeapi.co/api/v2/pokemon/pikachu">PokéAPI</button></div>
+<div id="result" role="status"></div>
+</section>
+<div id="stats"></div>
+<div class="row"><h2>Monitors</h2><select id="filter" aria-label="Filter monitors"><option>All statuses</option><option>Healthy</option><option>HTTP error</option><option>Unreachable</option><option>Paused</option><option>Pending</option></select></div>
+<section id="list"></section>
+<footer>Local workspace · Last 100 checks per monitor · Only HTTP 2xx counts as healthy</footer>
+</main>
+<dialog id="modal"><form id="create"><div class="row"><h2>Add monitor</h2><button type="button" class="close" aria-label="Close">×</button></div>
+<label>Display name<input name="name" maxlength="50" placeholder="Defaults to hostname"></label>
+<label>Public HTTPS endpoint<input type="url" name="url" required placeholder="https://api.example.com/health"></label>
+<p>URLs are stored locally. Leave out API keys and secrets.</p>
+<label>Check every<select name="minutes"><option value="1">1 minute</option><option selected value="5">5 minutes</option><option value="15">15 minutes</option><option value="60">1 hour</option></select></label>
+<p id="error" role="alert"></p><button class="primary">Start monitoring</button></form></dialog>
+<dialog id="details"><div class="row"><h2>Check history</h2><button class="close" aria-label="Close">×</button></div><div id="log"></div></dialog>
+</body></html>
