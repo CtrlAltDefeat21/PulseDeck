@@ -1,5 +1,18 @@
 # PulseDeck
 
+Check a public HTTPS API and track status, latency and recent failures in your browser.
+
+[Deploy on Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FCtrlAltDefeat21%2FPulseDeck)
+
+## Public website
+
+Import this repository into Vercel using the Other preset and the repository root. No keys or database required. The build runs node build.cjs to generate dist and Vercel serves api/check.py as a Python function.
+
+Each visitor can save ten monitors in their own browser. Keep one dashboard tab open for scheduled checks. Browsers may slow or suspend background tabs. Clearing site data removes saved history. Only public URLs are appropriate. Each check sends the URL to the server and makes a GET request from Vercel. Never include secrets. Results reflect the hosting region. A service failure skips that sample. The function has a per-instance request cap. For wider distribution configure platform rate limits and watch usage.
+
+## Optional desktop version
+
+
 A personal API monitor built with Python, SQLite and vanilla JavaScript. Check a public HTTPS endpoint once or save it to track HTTP status, response time and recent failures. Runs locally without subscriptions, API keys or pip packages.
 
 ## Start in under a minute
@@ -53,3 +66,4 @@ Run `python -m unittest -v` from the project directory. If Node is available, ru
 For a live smoke test run `python -c "from probe import probe; print(probe('https://api.github.com/'))"`. Inspect the returned status and message. Then save a one-minute monitor and check that two entries appear after about a minute. Pause it and refresh the page to verify persistence. If the dashboard does not load, check the terminal for a port conflict and use the exact address above.
 
 See [Interview guide](INTERVIEW.md) for the development walkthrough and trade-offs.
+

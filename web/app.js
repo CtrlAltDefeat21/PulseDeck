@@ -23,7 +23,7 @@ function card(m) {
   const rate = h.length ? (100*h.filter(r=>r.ok).length/h.length).toFixed(1)+'% success' : 'Awaiting first check';
   return `<article data-id="${m.id}">
     <div><b>${escapeHTML(m.name)}</b><small>${escapeHTML(m.url)}</small>
-    <small>Every ${m.minutes} min · ${m.busy?'Checking…':last?timeOf(last):state}</small></div>
+    <small>${m.warning?escapeHTML(m.warning):""}</small><small>Every ${m.minutes} min · ${m.busy?'Checking…':last?timeOf(last):state}</small></div>
     <div><span class="badge ${m.paused||!last?'muted':last.ok?'':'bad'}">${state}</span>
     <small>${last?(last.code||last.message)+' · '+last.ms+' ms':''}</small></div>
     <div><div class="strip">${bars}</div><small>${rate} · ${h.length} checks</small></div>
@@ -133,3 +133,4 @@ $('list').onclick = async e=>{
 };
 refresh();
 setInterval(refresh,3000);
+

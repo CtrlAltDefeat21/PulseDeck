@@ -12,3 +12,4 @@ jobs:
           python-version: "3.14"
       - run: python -m unittest -v
       - run: node --check web/app.js
+      - run: node build.cjs && node --check dist/app.js
